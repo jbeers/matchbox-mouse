@@ -1,0 +1,12 @@
+dx = min( 127, max( -127, val( form.dx ?: 0 ) ) );
+dy = min( 127, max( -127, val( form.dy ?: 0 ) ) );
+count = min( 5, max( 1, val( form.count ?: 1 ) ) );
+
+for ( i = 1; i <= count; i++ ) {
+    println( "move route sending report " & i & " dx=" & dx & " dy=" & dy );
+    esp32USBMouseMove( dx, dy );
+    println( "move route report " & i & " complete" );
+    sleep( 250 );
+}
+
+writeOutput( JSONSerialize( { "ok": true, "dx": dx, "dy": dy, "count": count } ) );

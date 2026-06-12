@@ -1,0 +1,12 @@
+application.jiggleDx = min( 127, max( -127, val( form.dx ?: application.jiggleDx ?: 80 ) ) );
+application.jiggleDy = min( 127, max( -127, val( form.dy ?: application.jiggleDy ?: 0 ) ) );
+application.jiggleIntervalMs = min( 60000, max( 250, val( form.intervalMs ?: application.jiggleIntervalMs ?: 5000 ) ) );
+application.automaticJiggleEnabled = true;
+
+writeOutput( JSONSerialize( {
+    "ok": true,
+    "automaticJiggleEnabled": application.automaticJiggleEnabled,
+    "dx": application.jiggleDx,
+    "dy": application.jiggleDy,
+    "intervalMs": application.jiggleIntervalMs
+} ) );

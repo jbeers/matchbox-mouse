@@ -1,0 +1,25 @@
+class {
+    function onApplicationStart() {
+        esp32WifiAccessPoint( "MatchBox Mouse Jiggler", "configureme" );
+
+        application.automaticJiggleEnabled = false;
+        application.jiggleDx = 80;
+        application.jiggleDy = 0;
+        application.jiggleIntervalMs = 5000;
+
+        runAsync( function() {
+            println( "Mouse jiggler background fiber started" );
+            while ( true ) {
+                sleep( application.jiggleIntervalMs );
+
+                if ( application.automaticJiggleEnabled ) {
+                    println( "automatic jiggle dx=" & application.jiggleDx & " dy=" & application.jiggleDy );
+                    esp32USBMouseMove( application.jiggleDx, application.jiggleDy );
+                    sleep( 100 );
+                    esp32USBMouseMove( -application.jiggleDx, -application.jiggleDy );
+                }
+            }
+        } );
+        println( "Mouse jiggler web control ready; HID registration is manual" );
+    }
+}

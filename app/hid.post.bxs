@@ -1,0 +1,3 @@
+esp32RegisterAsHID( "MatchBox Mouse Jiggler" );
+
+writeOutput( JSONSerialize( { "ok": true, "hid": true } ) );
