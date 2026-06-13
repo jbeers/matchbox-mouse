@@ -1,0 +1,180 @@
+// Draw SVG horn paths using mouse movements
+// Coordinates extracted from horn-gradient.svg (scale: 5x, max delta 100 per move)
+// Requires: esp32USBMouseMove (available), esp32USBButton (coming soon)
+
+// Path 1: main horn arc - start=(190,91), 101 delta moves
+application.hornPath1 = [
+    53, -44, 5, 0, 41, 7, 31, 6,
+    21, 4, 13, 2, 6, 1, -5, -1,
+    -9, -2, -12, -2, -14, -3, -14, -3,
+    -15, -3, -13, -2, -10, -2, -7, -2,
+    -3, 0, 32, 63, 23, 48, 17, 36,
+    11, 25, 6, 14, 2, 5, 0, -3,
+    -3, -9, -4, -14, -3, -19, -3, -21,
+    0, -23, 2, -23, 6, -21, 11, -20,
+    18, -15, 32, 24, 28, 24, 24, 23,
+    18, 22, 14, 19, 9, 18, 5, 15,
+    0, 12, -5, 9, -8, 6, -13, 1,
+    -18, -2, -21, -7, -25, -12, -30, -17,
+    -33, -22, -24, 33, -24, 27, -22, 24,
+    -20, 18, -17, 14, -14, 10, -11, 5,
+    -6, 1, -2, -4, 3, -7, 10, -12,
+    15, -15, 23, -19, 30, -23, 37, -27,
+    46, -31, 9, -3, 8, -3, 7, -3,
+    7, -3, 6, -4, 6, -3, 5, -3,
+    5, -4, 3, -3, 4, -4, 3, -4,
+    2, -4, 2, -4, 1, -4, 1, -4,
+    0, -4, 13, -29, 10, -27, 7, -24,
+    5, -21, 2, -17, 1, -15, -2, -11,
+    -4, -7, -4, -3, -7, 1, -7, 6,
+    -9, 11, -9, 16, -9, 21, -10, 27,
+    -10, 32, 60, -50, -94, 20, -94, 20,
+    -94, 20
+];
+application.hornPath1StartX = 190;
+application.hornPath1StartY = 91;
+
+// Path 2: small circle - start=(7,498), 72 delta moves
+application.hornPath2 = [
+    -2, -3, -1, -2, 1, -3, 2, -3,
+    5, -3, 8, -3, 12, -3, 16, -3,
+    20, -3, 26, -3, 32, -3, 38, -2,
+    45, -3, 53, -2, 61, -3, 69, -2,
+    3, -2, 2, -1, 3, 1, 3, 2,
+    3, 5, 3, 8, 3, 12, 3, 16,
+    3, 20, 3, 26, 3, 32, 2, 38,
+    3, 45, 3, 53, 2, 61, 2, 69,
+    2, 3, 2, 2, 3, 3, 5, 3,
+    7, 3, 9, 3, 12, 3, 16, 3,
+    20, 3, 25, 3, 30, 2, 37, 3,
+    43, 3, 50, 2, 58, 3, 66, 2,
+    -3, 2, -2, 2, -3, 3, -3, 5,
+    -3, 6, -3, 9, -3, 13, -3, 16,
+    -3, 20, -3, 25, -2, 30, -3, 37,
+    -3, 43, -2, 50, -3, 58, -2, 66,
+    -97, -97, -97, -97, -97, -97, -97, -97,
+    -97, -97, -97, -97, -97, -97, -97, -97
+];
+application.hornPath2StartX = 7;
+application.hornPath2StartY = 498;
+
+// Path 3: outer curve - start=(307,589), 128 delta moves
+application.hornPath3 = [
+    -18, 3, -18, 2, -18, 1, -17, 0,
+    -18, -1, -17, -3, -17, -3, -17, -4,
+    -16, -5, -16, -6, -16, -7, -15, -8,
+    -15, -8, -14, -10, -13, -10, -13, -11,
+    65, 32, 48, 33, 34, 32, 21, 30,
+    9, 28, -1, 24, -9, 19, -15, 13,
+    -20, 7, -22, -1, -24, -10, -23, -19,
+    -21, -30, -16, -42, -12, -55, -3, -68,
+    1, -1, 1, -1, 2, -1, 1, -2,
+    1, -1, 1, -1, 1, -2, 1, -1,
+    1, -1, 0, -2, 1, -1, 1, -2,
+    1, -1, 0, -2, 1, -1, 0, -2,
+    3, 2, 3, 1, 3, 2, 2, 1,
+    3, 2, 3, 1, 3, 2, 3, 1,
+    3, 1, 3, 2, 3, 1, 3, 1,
+    3, 1, 3, 1, 3, 2, 3, 1,
+    27, 7, 27, 5, 26, 2, 27, 0,
+    26, -3, 25, -6, 25, -8, 24, -10,
+    23, -13, 21, -14, 20, -17, 19, -19,
+    16, -20, 15, -23, 13, -24, 10, -25,
+    8, -27, 4, -27, 3, -26, -1, -27,
+    -3, -26, -6, -25, -8, -25, -10, -24,
+    -12, -23, -15, -21, -17, -20, -18, -19,
+    -21, -16, -22, -15, -24, -13, -26, -10,
+    23, 5, 22, 6, 21, 8, 21, 9,
+    19, 11, 19, 13, 18, 13, 16, 15,
+    16, 16, 14, 17, 13, 19, 12, 19,
+    10, 20, 8, 21, 7, 22, 6, 23,
+    4, 30, 2, 30, -2, 30, -4, 29,
+    -7, 28, -10, 27, -13, 26, -14, 25,
+    -18, 23, -19, 21, -21, 20, -23, 17,
+    -25, 15, -27, 13, -28, 11, -30, 7
+];
+application.hornPath3StartX = 307;
+application.hornPath3StartY = 589;
+
+var speed = 20; // ms between moves
+
+// Move mouse from current position to absolute coordinates
+// Since we only have relative move, we compute the delta from "last known" position
+// application.drawingX/Y tracks virtual cursor
+function moveToPoint( targetX, targetY ) {
+    var dx = targetX - (application.drawingX ?: 0);
+    var dy = targetY - (application.drawingY ?: 0);
+    
+    // Chunk into HID-safe deltas
+    var steps = max( 1, ceil( max( abs( dx ), abs( dy ) ) / 100 ) );
+    var cdx = fix( dx / steps );
+    var cdy = fix( dy / steps );
+    
+    for ( var s = 0; s < steps; s++ ) {
+        esp32USBMouseMove( cdx, cdy );
+        sleep( 5 );
+    }
+    // Handle remainder from integer division
+    var movedX = cdx * steps;
+    var movedY = cdy * steps;
+    if ( (dx - movedX) != 0 || (dy - movedY) != 0 ) {
+        esp32USBMouseMove( dx - movedX, dy - movedY );
+        sleep( 5 );
+    }
+    
+    application.drawingX = targetX;
+    application.drawingY = targetY;
+}
+
+// Trace a path with button held down
+function drawPath( deltas ) {
+    // Press left mouse button down
+    esp32USBMouseDown( 1 );
+    sleep( 50 );
+    
+    // Trace deltas
+    for ( var i = 0; i < arrayLen( deltas ); i += 2 ) {
+        esp32USBMouseMove( deltas[ i ], deltas[ i + 1 ] );
+        sleep( speed );
+    }
+    
+    // Release mouse button
+    esp32USBMouseUp( 1 );
+    sleep( 200 );
+}
+
+// Return response immediately, draw in background
+writeOutput( JSONSerialize( { 
+    "ok": true, 
+    "message": "Drawing started in background",
+    "paths": 3,
+    "speedMs": speed
+} ) );
+
+// Drawing happens asynchronously
+runAsync( function() {
+    println( "Starting horn drawing..." );
+    application.drawingX = 0;
+    application.drawingY = 0;
+    application.drawingActive = true;
+    
+    try {
+        // Path 1: main horn arc
+        moveToPoint( application.hornPath1StartX, application.hornPath1StartY );
+        drawPath( application.hornPath1 );
+        
+        // Path 2: small circle
+        moveToPoint( application.hornPath2StartX, application.hornPath2StartY );
+        drawPath( application.hornPath2 );
+        
+        // Path 3: outer curve
+        moveToPoint( application.hornPath3StartX, application.hornPath3StartY );
+        drawPath( application.hornPath3 );
+        
+        application.drawingActive = false;
+        println( "Horn drawing complete!" );
+    } catch ( e ) {
+        application.drawingActive = false;
+        println( "Drawing error: " & e.message );
+    }
+} );

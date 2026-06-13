@@ -2,7 +2,7 @@
 set -euo pipefail
 
 PORT="${1:-/dev/ttyACM0}"
-ELF="${2:-/home/jacob/dev/jbeers/mouse-jiggler/Application.elf}"
+ELF="${2:-/home/jacob/dev/ortus-boxlang/matchbox/crates/matchbox-esp32-runner/target/xtensa-esp32s3-espidf/release/matchbox-esp32-runner}"
 CORE="${3:-/tmp/matchbox-coredump.raw}"
 PATCH_ROOT="/tmp/matchbox-esp-coredump-python"
 ESP_IDF="${IDF_PATH:-/home/jacob/esp/esp-idf}"
