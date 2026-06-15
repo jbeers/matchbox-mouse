@@ -1,3 +1,9 @@
 esp32RegisterAsHID( "MatchBox Mouse Jiggler" );
-
-writeOutput( JSONSerialize( { "ok": true, "hid": true } ) );
+sleep( 1000 );
+ready = esp32USBHidReady();
+writeOutput( JSONSerialize( {
+    "ok": ready,
+    "hid": true,
+    "ready": ready,
+    "message": ready ? "USB HID mouse is ready" : "USB HID registered; reconnect the native USB/OTG port if the mouse is not listed by the host"
+} ) );

@@ -1,3 +1,13 @@
+if ( !esp32USBHidReady() ) {
+    application.automaticJiggleEnabled = false;
+    writeOutput( JSONSerialize( {
+        "ok": false,
+        "jiggle": false,
+        "error": "USB HID mouse is not mounted or ready"
+    } ) );
+    return;
+}
+
 application.jiggleDx = min( 127, max( -127, val( form.dx ?: application.jiggleDx ?: 80 ) ) );
 application.jiggleDy = min( 127, max( -127, val( form.dy ?: application.jiggleDy ?: 0 ) ) );
 application.jiggleIntervalMs = min( 60000, max( 250, val( form.intervalMs ?: application.jiggleIntervalMs ?: 5000 ) ) );
