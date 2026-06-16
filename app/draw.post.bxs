@@ -1,3 +1,10 @@
+function moveLine( count, dx, dy ) {
+    for ( step = 0; step < count; step++ ) {
+        esp32USBMouseMove( dx, dy );
+        sleep( 18 );
+    }
+}
+
 buttonDown = false;
 
 try {
@@ -10,38 +17,107 @@ try {
         return;
     }
 
+    application.automaticJiggleEnabled = false;
+    application.drawingActive = true;
+    application.drawingError = "";
+
+    moveLine( 5, 18, 7 );
+    sleep( 60 );
+
     esp32USBMouseDown( 1 );
     buttonDown = true;
-    sleep( 80 );
-    for ( i = 0; i < 8; i++ ) {
-        esp32USBMouseMove( 35, 0 );
-        sleep( 60 );
-    }
-    for ( i = 0; i < 8; i++ ) {
-        esp32USBMouseMove( 0, 35 );
-        sleep( 60 );
-    }
-    for ( i = 0; i < 8; i++ ) {
-        esp32USBMouseMove( -35, 0 );
-        sleep( 60 );
-    }
-    for ( i = 0; i < 8; i++ ) {
-        esp32USBMouseMove( 0, -35 );
-        sleep( 60 );
-    }
+    sleep( 40 );
+
+    // Upper horn contour.
+    moveLine( 5, 6, -5 );
+    moveLine( 5, 7, 0 );
+    moveLine( 5, 8, 5 );
+    moveLine( 5, 5, 9 );
+    moveLine( 5, -2, 9 );
+    moveLine( 5, -6, 8 );
+    moveLine( 5, -9, 3 );
+    moveLine( 5, -7, 0 );
+    moveLine( 5, 6, -4 );
+    moveLine( 5, 5, -7 );
+    moveLine( 5, 1, -6 );
+    moveLine( 5, -5, -6 );
+    moveLine( 5, -7, -3 );
+    moveLine( 5, -4, -4 );
+
     esp32USBMouseUp( 1 );
     buttonDown = false;
+    sleep( 80 );
+
+    // moveLine( 7, -4, 29 );
+    moveLine( 7, -8, 18 );
+    sleep( 40 );
+
+    esp32USBMouseDown( 1 );
+    buttonDown = true;
+    sleep( 40 );
+
+    // Lower dot.
+    moveLine( 2, 10, -4 );
+    moveLine( 2, 8, 5 );
+    moveLine( 2, -2, 10 );
+    moveLine( 2, -11, 3 );
+    moveLine( 2, -8, -8 );
+    moveLine( 2, 3, -7 );
+
+    esp32USBMouseUp( 1 );
+    buttonDown = false;
+    sleep( 80 );
+
+    // moveLine( 7, 18, -3 );
+    moveLine( 7, 21, 4 );
+    sleep( 40 );
+
+    esp32USBMouseDown( 1 );
+    buttonDown = true;
+    sleep( 40 );
+
+    // Outer crescent contour.
+    moveLine( 5, 8, -5 );
+    moveLine( 5, 6, -8 );
+    moveLine( 5, 3, -10 );
+    moveLine( 5, -2, -10 );
+    moveLine( 5, -5, -8 );
+    moveLine( 5, -7, -6 );
+    moveLine( 5, 9, 5 );
+    moveLine( 5, 8, 9 );
+    moveLine( 5, 3, 12 );
+    moveLine( 5, -4, 12 );
+    moveLine( 5, -8, 9 );
+    moveLine( 5, -9, 5 );
+
+    // adding
+    moveLine( 5, -9, 0 );
+    moveLine( 5, -9, -2 );
+    moveLine( 5, -9, -4 );
+    moveLine( 5, 5, -5 );
+    moveLine( 5, 10, 3 );
+    moveLine( 5, 10, 1 );
+
+    esp32USBMouseUp( 1 );
+    buttonDown = false;
+
+    application.drawingActive = false;
     writeOutput( JSONSerialize( {
         "ok": true,
-        "draw": true
+        "draw": true,
+        "logo": "boxlang"
     } ) );
 } catch ( e ) {
+    application.drawingActive = false;
+    application.drawingError = e.message;
+
     if ( buttonDown ) {
         try {
             esp32USBMouseUp( 1 );
         } catch ( releaseError ) {
         }
     }
+
     writeOutput( JSONSerialize( {
         "ok": false,
         "draw": false,

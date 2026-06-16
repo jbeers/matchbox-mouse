@@ -1,6 +1,2 @@
 application.automaticJiggleEnabled = false;
-
-writeOutput( JSONSerialize( {
-    "ok": true,
-    "automaticJiggleEnabled": application.automaticJiggleEnabled
-} ) );
+writeOutput( '{"ok":true,"stopped":true}' );

@@ -54,7 +54,7 @@ Build and flash the native fusion firmware:
 
 ```bash
 cd /home/jacob/dev/ortus-boxlang/matchbox
-cargo run -- /home/jacob/dev/jbeers/mouse-jiggler/Application.bx --target esp32 --chip esp32s3 --esp32-web --full-flash
+cargo run -- /home/jacob/dev/jbeers/mouse-jiggler/Application.bx --target esp32 --chip esp32s3 --esp32-web --strip-source --full-flash
 ```
 
 Use `--full-flash` after changing the MatchBox ESP32 runner, because the HID
@@ -63,7 +63,7 @@ already contains the BIFs, use the fast bytecode flash:
 
 ```bash
 cd /home/jacob/dev/ortus-boxlang/matchbox
-cargo run -- /home/jacob/dev/jbeers/mouse-jiggler/Application.bx --target esp32 --chip esp32s3 --esp32-web --flash
+cargo run -- /home/jacob/dev/jbeers/mouse-jiggler/Application.bx --target esp32 --chip esp32s3 --esp32-web --strip-source --flash
 ```
 
 If your board is not an ESP32-S3, replace `esp32s3` with the matching MatchBox

@@ -17,7 +17,7 @@ class {
                         esp32USBMouseMove( application.jiggleDx, application.jiggleDy );
                         sleep( 100 );
                         esp32USBMouseMove( 0 - application.jiggleDx, 0 - application.jiggleDy );
-                    } catch (e) {
+                    } catch ( e ) {
                         println( "jiggle error" );
                     }
                 }
